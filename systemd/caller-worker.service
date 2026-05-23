@@ -1,0 +1,15 @@
+[Unit]
+Description=iii Caller Worker
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/quickstart/workers/caller-worker
+ExecStart=/usr/bin/npx tsx src/worker.ts
+Restart=always
+RestartSec=5
+Environment=III_URL=ws://10.0.1.62:49134
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target

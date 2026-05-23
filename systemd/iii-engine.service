@@ -1,0 +1,14 @@
+[Unit]
+Description=iii Engine
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/quickstart
+ExecStart=/home/ec2-user/.local/bin/iii --config /home/ec2-user/quickstart/config.yaml
+Restart=always
+RestartSec=5
+Environment=PATH=/home/ec2-user/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target

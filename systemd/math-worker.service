@@ -1,0 +1,14 @@
+[Unit]
+Description=iii Math Worker
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/quickstart
+ExecStart=/usr/bin/python3.11 /home/ec2-user/quickstart/workers/math-worker/math_worker.py
+Restart=always
+RestartSec=5
+Environment=III_URL=ws://10.0.1.62:49134
+
+[Install]
+WantedBy=multi-user.target

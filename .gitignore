@@ -1,0 +1,10 @@
+*.pem
+*.key
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/terraform.tfvars
+aws/
+awscliv2.zip
+node_modules/
+__pycache__/

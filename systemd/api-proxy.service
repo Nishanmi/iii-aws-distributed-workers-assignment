@@ -1,0 +1,11 @@
+[Unit]
+Description=Public API proxy 8080 to iii-http 3111
+After=network.target iii-engine.service
+
+[Service]
+ExecStart=/usr/bin/socat TCP-LISTEN:8080,fork,bind=0.0.0.0,reuseaddr TCP:127.0.0.1:3111
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
